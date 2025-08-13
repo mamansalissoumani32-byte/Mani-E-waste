@@ -1,0 +1,328 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Mani E-waste - Recyclage des déchets solides</title>
+  <style>
+    body {
+      font-family: 'Times New Roman', serif;
+      margin: 0; padding: 20px;
+      background-color: #f0f4f8;
+      color: #222;
+    }
+    header {
+      background-color: #004466;
+      color: white;
+      padding: 20px;
+      text-align: center;
+      font-size: 2rem;
+      font-weight: bold;
+      letter-spacing: 1.5px;
+      margin-bottom: 30px;
+    }
+    .lang-select {
+      text-align: center;
+      margin-bottom: 20px;
+    }
+    .lang-select select {
+      font-size: 1rem;
+      padding: 5px 10px;
+      border-radius: 5px;
+      border: 1px solid #004466;
+      outline: none;
+      cursor: pointer;
+    }
+    #searchBox {
+      width: 100%;
+      max-width: 400px;
+      padding: 8px 12px;
+      font-size: 1rem;
+      border-radius: 5px;
+      border: 1px solid #aaa;
+      margin: 0 auto 30px auto;
+      display: block;
+    }
+    section {
+      max-width: 900px;
+      margin: 0 auto 40px auto;
+      background: white;
+      padding: 20px;
+      border-radius: 8px;
+      box-shadow: 0 3px 6px rgb(0 0 0 / 0.1);
+    }
+    h2 {
+      color: #004466;
+      margin-top: 0;
+      border-bottom: 2px solid #004466;
+      padding-bottom: 8px;
+    }
+    .category {
+      display: flex;
+      align-items: center;
+      margin-bottom: 25px;
+      gap: 20px;
+    }
+    .category img {
+      width: 120px;
+      height: 120px;
+      object-fit: cover;
+      border-radius: 8px;
+      border: 2px solid #004466;
+    }
+    .category-details {
+      flex-grow: 1;
+    }
+    .category-details label {
+      display: block;
+      margin: 6px 0 2px 0;
+      font-weight: bold;
+    }
+    .category-details input {
+      width: 100%;
+      padding: 6px;
+      border: 1px solid #aaa;
+      border-radius: 4px;
+      font-size: 1rem;
+    }
+    .info-contact p {
+      margin: 6px 0;
+      font-size: 1rem;
+    }
+    footer {
+      text-align: center;
+      color: #666;
+      font-size: 0.9rem;
+      margin-top: 40px;
+      border-top: 1px solid #ccc;
+      padding-top: 12px;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <span id="siteTitle">Mani E-waste</span><br/>
+    <small id="siteSubtitle">Spécialiste du recyclage des déchets solides</small>
+  </header>
+
+  <div class="lang-select">
+    <label for="languageSelect" id="langLabel">Choisir la langue :</label>
+    <select id="languageSelect" onchange="changeLanguage()">
+      <option value="fr">Français</option>
+      <option value="en">English</option>
+      <option value="ha">Hausa</option>
+    </select>
+  </div>
+
+  <input type="text" id="searchBox" placeholder="Rechercher un type de déchet..." oninput="filterCategories()" />
+
+  <section class="welcome">
+    <h2 id="welcomeTitle">Bienvenue</h2>
+    <p id="welcomeText">
+      Bienvenue sur Mani E-waste, votre partenaire de confiance pour la valorisation des déchets solides. Nous achetons et recyclons le plastique, les métaux, le verre et les déchets électroniques afin de préserver notre environnement.
+    </p>
+  </section>
+
+  <section class="categories" id="categoriesSection">
+    <h2 id="categoriesTitle">Nos catégories de déchets achetés</h2>
+
+    <div class="category" data-name="plastique" data-keywords="plastic plastique">
+      <img src="https://upload.wikimedia.org/wikipedia/commons/1/12/Plastic_bottles.jpg" alt="Déchets plastiques" />
+      <div class="category-details">
+        <label for="prix-plastique" id="labelPricePlastique">Prix au kg (FCFA) :</label>
+        <input type="number" id="prix-plastique" value="150" min="0" />
+        
+        <label for="quantite-plastique" id="labelQuantitePlastique">Quantité souhaitée (kg) :</label>
+        <input type="number" id="quantite-plastique" value="1000" min="0" />
+        
+        <label for="delai-plastique" id="labelDelaiPlastique">Délai souhaité (jours) :</label>
+        <input type="number" id="delai-plastique" value="30" min="0" />
+      </div>
+    </div>
+
+    <div class="category" data-name="metaux" data-keywords="metal metals métaux">
+      <img src="https://upload.wikimedia.org/wikipedia/commons/2/2e/Scrap_metal_-_Metals_for_recycling.jpg" alt="Déchets métalliques" />
+      <div class="category-details">
+        <label for="prix-metaux" id="labelPriceMetaux">Prix au kg (FCFA) :</label>
+        <input type="number" id="prix-metaux" value="450" min="0" />
+        
+        <label for="quantite-metaux" id="labelQuantiteMetaux">Quantité souhaitée (kg) :</label>
+        <input type="number" id="quantite-metaux" value="800" min="0" />
+        
+        <label for="delai-metaux" id="labelDelaiMetaux">Délai souhaité (jours) :</label>
+        <input type="number" id="delai-metaux" value="25" min="0" />
+      </div>
+    </div>
+
+    <div class="category" data-name="verre" data-keywords="glass verre">
+      <img src="https://upload.wikimedia.org/wikipedia/commons/4/4e/Glass_bottles.jpg" alt="Déchets de verre" />
+      <div class="category-details">
+        <label for="prix-verre" id="labelPriceVerre">Prix au kg (FCFA) :</label>
+        <input type="number" id="prix-verre" value="100" min="0" />
+        
+        <label for="quantite-verre" id="labelQuantiteVerre">Quantité souhaitée (kg) :</label>
+        <input type="number" id="quantite-verre" value="600" min="0" />
+        
+        <label for="delai-verre" id="labelDelaiVerre">Délai souhaité (jours) :</label>
+        <input type="number" id="delai-verre" value="20" min="0" />
+      </div>
+    </div>
+
+    <div class="category" data-name="electroniques" data-keywords="electronic electronics électroniques">
+      <img src="https://upload.wikimedia.org/wikipedia/commons/f/f6/Old_Electronics_Recycling.jpg" alt="Déchets électroniques" />
+      <div class="category-details">
+        <label for="prix-electroniques" id="labelPriceElectroniques">Prix au kg (FCFA) :</label>
+        <input type="number" id="prix-electroniques" value="700" min="0" />
+        
+        <label for="quantite-electroniques" id="labelQuantiteElectroniques">Quantité souhaitée (kg) :</label>
+        <input type="number" id="quantite-electroniques" value="400" min="0" />
+        
+        <label for="delai-electroniques" id="labelDelaiElectroniques">Délai souhaité (jours) :</label>
+        <input type="number" id="delai-electroniques" value="15" min="0" />
+      </div>
+    </div>
+  </section>
+
+  <section class="info-contact">
+    <h2 id="contactTitle">Contactez-nous</h2>
+    <p id="address">Adresse : 123 Rue de l’Écologie, Niamey, Niger</p>
+    <p id="phone">Téléphone : +227 99 99 99 99</p>
+    <p id="email">Email : contact@maniewaste.ne</p>
+  </section>
+
+  <footer>
+    © 2025 Mani E-waste – Tous droits réservés
+  </footer>
+
+<script>
+  const texts = {
+    fr: {
+      siteTitle: "Mani E-waste",
+      siteSubtitle: "Spécialiste du recyclage des déchets solides",
+      langLabel: "Choisir la langue :",
+      searchPlaceholder: "Rechercher un type de déchet...",
+      welcomeTitle: "Bienvenue",
+      welcomeText: "Bienvenue sur Mani E-waste, votre partenaire de confiance pour la valorisation des déchets solides. Nous achetons et recyclons le plastique, les métaux, le verre et les déchets électroniques afin de préserver notre environnement.",
+      categoriesTitle: "Nos catégories de déchets achetés",
+      labelPricePlastique: "Prix au kg (FCFA) :",
+      labelQuantitePlastique: "Quantité souhaitée (kg) :",
+      labelDelaiPlastique: "Délai souhaité (jours) :",
+      labelPriceMetaux: "Prix au kg (FCFA) :",
+      labelQuantiteMetaux: "Quantité souhaitée (kg) :",
+      labelDelaiMetaux: "Délai souhaité (jours) :",
+      labelPriceVerre: "Prix au kg (FCFA) :",
+      labelQuantiteVerre: "Quantité souhaitée (kg) :",
+      labelDelaiVerre: "Délai souhaité (jours) :",
+      labelPriceElectroniques: "Prix au kg (FCFA) :",
+      labelQuantiteElectroniques: "Quantité souhaitée (kg) :",
+      labelDelaiElectroniques: "Délai souhaité (jours) :",
+      contactTitle: "Contactez-nous",
+      address: "Adresse : 123 Rue de l’Écologie, Niamey, Niger",
+      phone: "Téléphone : +227 99 99 99 99",
+      email: "Email : contact@maniewaste.ne",
+    },
+    en: {
+      siteTitle: "Mani E-waste",
+      siteSubtitle: "Solid Waste Recycling Specialist",
+      langLabel: "Select language:",
+      searchPlaceholder: "Search for a waste type...",
+      welcomeTitle: "Welcome",
+      welcomeText: "Welcome to Mani E-waste, your trusted partner in solid waste recovery. We buy and recycle plastic, metals, glass, and electronic waste to protect our environment.",
+      categoriesTitle: "Our Purchased Waste Categories",
+      labelPricePlastique: "Price per kg (FCFA):",
+      labelQuantitePlastique: "Quantity needed (kg):",
+      labelDelaiPlastique: "Desired deadline (days):",
+      labelPriceMetaux: "Price per kg (FCFA):",
+      labelQuantiteMetaux: "Quantity needed (kg):",
+      labelDelaiMetaux: "Desired deadline (days):",
+      labelPriceVerre: "Price per kg (FCFA):",
+      labelQuantiteVerre: "Quantity needed (kg):",
+      labelDelaiVerre: "Desired deadline (days):",
+      labelPriceElectroniques: "Price per kg (FCFA):",
+      labelQuantiteElectroniques: "Quantity needed (kg):",
+      labelDelaiElectroniques: "Desired deadline (days):",
+      contactTitle: "Contact Us",
+      address: "Address: 123 Ecology Street, Niamey, Niger",
+      phone: "Phone: +227 99 99 99 99",
+      email: "Email: contact@maniewaste.ne",
+    },
+    ha: {
+      siteTitle: "Mani E-waste",
+      siteSubtitle: "Masana'antar sake sarrafa shara mai ƙarfi",
+      langLabel: "Zaɓi yare:",
+      searchPlaceholder: "Nemo nau'in shara...",
+      welcomeTitle: "Maraba",
+      welcomeText: "Barka da zuwa Mani E-waste, abokin tarayya mai aminci wajen sarrafa sharar gida. Muna saya da sake sarrafa filastik, ƙarafa, gilashi, da sharar lantarki don kare muhalli.",
+      categoriesTitle: "Nau'ukan shara da muke siya",
+      labelPricePlastique: "Farashin kowanne kg (FCFA):",
+      labelQuantitePlastique: "Yawan da ake bukata (kg):",
+      labelDelaiPlastique: "Lokacin da ake bukata (kwanaki):",
+      labelPriceMetaux: "Farashin kowanne kg (FCFA):",
+      labelQuantiteMetaux: "Yawan da ake bukata (kg):",
+      labelDelaiMetaux: "Lokacin da ake bukata (kwanaki):",
+      labelPriceVerre: "Farashin kowanne kg (FCFA):",
+      labelQuantiteVerre: "Yawan da ake bukata (kg):",
+      labelDelaiVerre: "Lokacin da ake bukata (kwanaki):",
+      labelPriceElectroniques: "Farashin kowanne kg (FCFA):",
+      labelQuantiteElectroniques: "Yawan da ake bukata (kg):",
+      labelDelaiElectroniques: "Lokacin da ake bukata (kwanaki):",
+      contactTitle: "Tuntube mu",
+      address: "Adireshi: 123 Titin Muhalli, Niamey, Nijar",
+      phone: "Wayar tarho: +227 99 99 99 99",
+      email: "Imel: contact@maniewaste.ne",
+    }
+  };
+
+  function changeLanguage() {
+    const lang = document.getElementById('languageSelect').value;
+    const t = texts[lang];
+
+    document.getElementById('siteTitle').textContent = t.siteTitle;
+    document.getElementById('siteSubtitle').textContent = t.siteSubtitle;
+    document.getElementById('langLabel').textContent = t.langLabel;
+    document.getElementById('searchBox').placeholder = t.searchPlaceholder;
+    document.getElementById('welcomeTitle').textContent = t.welcomeTitle;
+    document.getElementById('welcomeText').textContent = t.welcomeText;
+    document.getElementById('categoriesTitle').textContent = t.categoriesTitle;
+
+    document.getElementById('labelPricePlastique').textContent = t.labelPricePlastique;
+    document.getElementById('labelQuantitePlastique').textContent = t.labelQuantitePlastique;
+    document.getElementById('labelDelaiPlastique').textContent = t.labelDelaiPlastique;
+
+    document.getElementById('labelPriceMetaux').textContent = t.labelPriceMetaux;
+    document.getElementById('labelQuantiteMetaux').textContent = t.labelQuantiteMetaux;
+    document.getElementById('labelDelaiMetaux').textContent = t.labelDelaiMetaux;
+
+    document.getElementById('labelPriceVerre').textContent = t.labelPriceVerre;
+    document.getElementById('labelQuantiteVerre').textContent = t.labelQuantiteVerre;
+    document.getElementById('labelDelaiVerre').textContent = t.labelDelaiVerre;
+
+    document.getElementById('labelPriceElectroniques').textContent = t.labelPriceElectroniques;
+    document.getElementById('labelQuantiteElectroniques').textContent = t.labelQuantiteElectroniques;
+    document.getElementById('labelDelaiElectroniques').textContent = t.labelDelaiElectroniques;
+
+    document.getElementById('contactTitle').textContent = t.contactTitle;
+    document.getElementById('address').textContent = t.address;
+    document.getElementById('phone').textContent = t.phone;
+    document.getElementById('email').textContent = t.email;
+  }
+
+  function filterCategories() {
+    const query = document.getElementById('searchBox').value.toLowerCase();
+    const categories = document.querySelectorAll('.category');
+    categories.forEach(cat => {
+      const keywords = cat.getAttribute('data-keywords');
+      if(keywords.toLowerCase().includes(query)) {
+        cat.style.display = 'flex';
+      } else {
+        cat.style.display = 'none';
+      }
+    });
+  }
+
+  // Initialisation langue par défaut
+  changeLanguage();
+</script>
+
+</body>
+</html>
